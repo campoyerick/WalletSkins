@@ -1,0 +1,120 @@
+rules_version = '2';
+
+// Data model
+//   skins/{skinId}                   official catalog (seeded by admin) + community skins (published by users)
+//   users/{uid}/creations/{id}       a user's own designs
+//   users/{uid}/favorites/{skinId}   favorite marker, doc id == skin id
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Anonymous accounts can save privately; publishing requires a verified (Google) account.
+    function hasVerifiedAccount() {
+      return signedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function isText(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+
+    function isOptionalId(value) {
+      return value == null || isText(value, 1, 128);
+    }
+
+    function isColor(value) {
+      return value is string && value.matches('^#[0-9A-Fa-f]{6}$');
+    }
+
+    function validGradient(colors) {
+      return colors is list
+        && colors.size() >= 1 && colors.size() <= 4
+        && isColor(colors[0])
+        && (colors.size() < 2 || isColor(colors[1]))
+        && (colors.size() < 3 || isColor(colors[2]))
+        && (colors.size() < 4 || isColor(colors[3]));
+    }
+
+    function validStyle(style) {
+      let keys = ['backgroundType', 'solidColor', 'gradientColors', 'gradientPresetName', 'effect',
+                  'showChip', 'showContactless', 'logoPosition', 'cardAlignment', 'imagePatternIndex'];
+      return style is map
+        && style.keys().hasAll(keys) && style.keys().hasOnly(keys)
+        && style.backgroundType in ['SOLID', 'GRADIENT', 'IMAGE']
+        && isColor(style.solidColor)
+        && validGradient(style.gradientColors)
+        && isText(style.gradientPresetName, 0, 40)
+        && style.effect in ['NONE', 'BLUR', 'GRAIN', 'GLOW', 'GLASS', 'NOISE', 'METALLIC']
+        && style.showChip is bool
+        && style.showContactless is bool
+        && style.logoPosition in ['TOP_LEFT', 'TOP_RIGHT', 'BOTTOM_LEFT', 'BOTTOM_RIGHT']
+        && style.cardAlignment in ['LEFT', 'CENTER', 'RIGHT']
+        && style.imagePatternIndex is int
+        && style.imagePatternIndex >= 0 && style.imagePatternIndex < 16;
+    }
+
+    function validCreation(data) {
+      let keys = ['name', 'cardholderName', 'cardSubtitle', 'lastDigits', 'style',
+                  'originalSkinId', 'publishedSkinId', 'createdAt'];
+      return data.keys().hasAll(keys) && data.keys().hasOnly(keys)
+        && isText(data.name, 1, 40)
+        && isText(data.cardholderName, 0, 26)
+        && isText(data.cardSubtitle, 0, 40)
+        && data.lastDigits is string && data.lastDigits.matches('^[0-9]{0,4}$')
+        && isOptionalId(data.originalSkinId)
+        && isOptionalId(data.publishedSkinId)
+        && data.createdAt is timestamp
+        && validStyle(data.style);
+    }
+
+    function validCommunitySkin(data) {
+      let keys = ['name', 'category', 'description', 'creator', 'ownerUid', 'official', 'trending',
+                  'holderName', 'style', 'createdAt', 'sourceCreationId'];
+      return data.keys().hasAll(keys) && data.keys().hasOnly(keys)
+        && isText(data.name, 1, 40)
+        && data.category in ['MINIMAL', 'GRADIENT', 'ABSTRACT', 'NATURE', 'DARK', 'NEON', 'LUXURY']
+        && isText(data.description, 0, 200)
+        && isText(data.creator, 1, 60)
+        && data.ownerUid == request.auth.uid
+        && data.official == false
+        && data.trending == false
+        && isText(data.holderName, 0, 26)
+        && isText(data.sourceCreationId, 1, 128)
+        && data.createdAt == request.time
+        && validStyle(data.style);
+    }
+
+    match /skins/{skinId} {
+      allow read: if true;
+      allow create: if hasVerifiedAccount() && validCommunitySkin(request.resource.data);
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      // Official skins are written only by the Admin SDK (seed script), which bypasses rules.
+      allow update: if false;
+    }
+
+    match /users/{uid}/creations/{creationId} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && validCreation(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(uid)
+        && validCreation(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    match /users/{uid}/favorites/{skinId} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['createdAt'])
+        && request.resource.data.createdAt == request.time;
+    }
+  }
+}

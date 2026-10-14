@@ -16,6 +16,9 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.PublicOff
+import androidx.compose.material.icons.filled.Wallet
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -155,8 +158,11 @@ fun UserCreationCard(
     onClick: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
+    onTogglePublish: () -> Unit,
+    onAddToWallet: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val isPublished = userSkin.publishedSkinId != null
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -197,13 +203,37 @@ fun UserCreationCard(
                         color = PhosphorWhite
                     )
                     Text(
-                        text = userSkin.cardSubtitle,
+                        text = if (isPublished) "${userSkin.cardSubtitle} · Shared" else userSkin.cardSubtitle,
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
                         color = Sage60
                     )
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    IconButton(
+                        onClick = onAddToWallet,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Wallet,
+                            contentDescription = "Add to Google Wallet",
+                            tint = Sage60,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onTogglePublish,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isPublished) Icons.Default.Public else Icons.Default.PublicOff,
+                            contentDescription = if (isPublished) "Remove from Explore" else "Share to Explore",
+                            tint = if (isPublished) PhosphorWhite else Sage60,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+
                     IconButton(
                         onClick = onEdit,
                         modifier = Modifier.size(36.dp)

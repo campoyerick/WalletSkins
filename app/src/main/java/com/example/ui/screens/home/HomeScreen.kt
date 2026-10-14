@@ -42,7 +42,9 @@ fun HomeScreen(
     val trendingSkins by viewModel.trendingSkins.collectAsState()
     val userSkins by viewModel.userSkins.collectAsState()
     val favoriteIds by viewModel.favoriteIds.collectAsState()
-    val heroSkin = trendingSkins.firstOrNull() ?: viewModel.allSkins.value.first()
+    val allSkins by viewModel.allSkins.collectAsState()
+    // Catalog streams in from Firestore; until it arrives there is no hero card to show.
+    val heroSkin = trendingSkins.firstOrNull() ?: allSkins.firstOrNull()
 
     LazyColumn(
         modifier = modifier
@@ -117,18 +119,20 @@ fun HomeScreen(
                     .padding(horizontal = 20.dp, vertical = 8.dp)
             ) {
                 // Interactive 3D physical card simulation
-                WalletCardPreview(
-                    modifier = Modifier.fillMaxWidth(),
-                    title = heroSkin.name,
-                    cardholderName = heroSkin.defaultHolderName,
-                    cardNumber = heroSkin.defaultCardNumber,
-                    expiryDate = heroSkin.defaultExpiry,
-                    style = heroSkin.style,
-                    interactiveTilt = true,
-                    onClick = { onNavigateToDetail(heroSkin) }
-                )
+                if (heroSkin != null) {
+                    WalletCardPreview(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = heroSkin.name,
+                        cardholderName = heroSkin.defaultHolderName,
+                        cardNumber = heroSkin.defaultCardNumber,
+                        expiryDate = heroSkin.defaultExpiry,
+                        style = heroSkin.style,
+                        interactiveTilt = true,
+                        onClick = { onNavigateToDetail(heroSkin) }
+                    )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
+                }
 
                 Text(
                     text = "Your wallet, redesigned.",
@@ -207,7 +211,7 @@ fun HomeScreen(
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                 SectionHeader(
                     title = "Your Creations",
-                    subtitle = "Skins designed and saved on your device"
+                    subtitle = "Your designs, saved to your account"
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -228,41 +232,16 @@ fun HomeScreen(
                             UserCreationCard(
                                 userSkin = userSkin,
                                 onClick = {
-                                    val match = viewModel.allSkins.value.find { it.id == userSkin.originalSkinId }
-                                    if (match != null) {
-                                        onNavigateToDetail(match)
-                                    } else {
-                                        viewModel.loadSkinIntoEditor(
-                                            Skin(
-                                                id = userSkin.id,
-                                                name = userSkin.name,
-                                                category = com.example.data.model.SkinCategory.MINIMAL,
-                                                primaryColor = userSkin.style.solidColor,
-                                                secondaryColor = Emerald,
-                                                gradientColors = userSkin.style.gradientColors,
-                                                style = userSkin.style,
-                                                defaultHolderName = userSkin.cardholderName
-                                            )
-                                        )
-                                        onNavigateToCreate()
-                                    }
-                                },
-                                onEdit = {
-                                    viewModel.loadSkinIntoEditor(
-                                        Skin(
-                                            id = userSkin.id,
-                                            name = userSkin.name,
-                                            category = com.example.data.model.SkinCategory.MINIMAL,
-                                            primaryColor = userSkin.style.solidColor,
-                                            secondaryColor = Emerald,
-                                            gradientColors = userSkin.style.gradientColors,
-                                            style = userSkin.style,
-                                            defaultHolderName = userSkin.cardholderName
-                                        )
-                                    )
+                                    viewModel.loadCreationIntoEditor(userSkin)
                                     onNavigateToCreate()
                                 },
-                                onDelete = { viewModel.deleteUserSkin(userSkin.id) }
+                                onEdit = {
+                                    viewModel.loadCreationIntoEditor(userSkin)
+                                    onNavigateToCreate()
+                                },
+                                onDelete = { viewModel.deleteUserSkin(userSkin) },
+                                onTogglePublish = { viewModel.togglePublished(userSkin) },
+                                onAddToWallet = { viewModel.addCreationToWallet(userSkin) }
                             )
                         }
                     }

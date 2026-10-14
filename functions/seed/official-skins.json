@@ -1,0 +1,271 @@
+[
+  {
+    "id": "skin_midnight_aurora",
+    "name": "Midnight Aurora",
+    "category": "GRADIENT",
+    "description": "Ethereal violet and electric blue streaks designed to illuminate your digital wallet with galactic depth.",
+    "creator": "WalletSkins",
+    "trending": true,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#8B5CF6",
+      "gradientColors": [
+        "#8B5CF6",
+        "#4F8CFF"
+      ],
+      "gradientPresetName": "Aurora",
+      "effect": "GLOW",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_ocean_glass",
+    "name": "Ocean Glass",
+    "category": "ABSTRACT",
+    "description": "Deep cyan aqua and electric azure with frosted glass refraction and liquid depth.",
+    "creator": "Studio Hydro",
+    "trending": true,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#35D5FF",
+      "gradientColors": [
+        "#35D5FF",
+        "#4F8CFF"
+      ],
+      "gradientPresetName": "Ocean",
+      "effect": "GLASS",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_sunset_bloom",
+    "name": "Sunset Bloom",
+    "category": "GRADIENT",
+    "description": "Warm neon twilight blending blush magenta into soft peach horizon hues.",
+    "creator": "Aura Lab",
+    "trending": true,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#F472B6",
+      "gradientColors": [
+        "#F472B6",
+        "#FFB07C"
+      ],
+      "gradientPresetName": "Sunset",
+      "effect": "GLOW",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_lavender_chrome",
+    "name": "Lavender Chrome",
+    "category": "LUXURY",
+    "description": "Reflective metallic sheen with soothing lavender undertones and polished mirror edges.",
+    "creator": "Prestige Elements",
+    "trending": true,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#A78BFA",
+      "gradientColors": [
+        "#A78BFA",
+        "#F472B6"
+      ],
+      "gradientPresetName": "Sunset",
+      "effect": "METALLIC",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_carbon_shadow",
+    "name": "Carbon Shadow",
+    "category": "DARK",
+    "description": "Ultra-matte stealth texture inspired by aerospace carbon composite and deep night.",
+    "creator": "Kevlar & Co.",
+    "trending": true,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#232736",
+      "gradientColors": [
+        "#232736",
+        "#13151D",
+        "#090A0E"
+      ],
+      "gradientPresetName": "Monochrome",
+      "effect": "GRAIN",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_arctic_mint",
+    "name": "Arctic Mint",
+    "category": "NATURE",
+    "description": "Crisp mint breeze meeting crystalline aqua highlights for an ultra-clean appearance.",
+    "creator": "Nordic Wave",
+    "trending": true,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#6EE7B7",
+      "gradientColors": [
+        "#6EE7B7",
+        "#35D5FF"
+      ],
+      "gradientPresetName": "Mint",
+      "effect": "BLUR",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_solar_peach",
+    "name": "Solar Peach",
+    "category": "MINIMAL",
+    "description": "Minimalist warm solar gradient designed for simplicity and modern warmth.",
+    "creator": "Minimalist Studio",
+    "trending": false,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#FFB07C",
+      "gradientColors": [
+        "#FFB07C",
+        "#F472B6"
+      ],
+      "gradientPresetName": "Sunset",
+      "effect": "NONE",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_cosmic_dream",
+    "name": "Cosmic Dream",
+    "category": "NEON",
+    "description": "Trifecta spectrum blending deep lilac, neon magenta, and luminous amber stars.",
+    "creator": "Starlight Club",
+    "trending": false,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#A78BFA",
+      "gradientColors": [
+        "#A78BFA",
+        "#F472B6",
+        "#FFB07C"
+      ],
+      "gradientPresetName": "Cosmic",
+      "effect": "GLASS",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_minimal_white",
+    "name": "Minimal Quartz",
+    "category": "MINIMAL",
+    "description": "Pristine white ceramic look with subtle iridescent refraction lines.",
+    "creator": "Pure Design",
+    "trending": false,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#FFFFFF",
+      "gradientColors": [
+        "#FFFFFF",
+        "#E2E6F2",
+        "#CBD2E4"
+      ],
+      "gradientPresetName": "Monochrome",
+      "effect": "METALLIC",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_obsidian_luxe",
+    "name": "Obsidian Luxe",
+    "category": "LUXURY",
+    "description": "Polished dark volcanic glass with fine gold circuit veins and sleek borders.",
+    "creator": "Atelier Noir",
+    "trending": false,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#2C3142",
+      "gradientColors": [
+        "#2C3142",
+        "#161922",
+        "#090A0E"
+      ],
+      "gradientPresetName": "Monochrome",
+      "effect": "METALLIC",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  },
+  {
+    "id": "skin_phosphor",
+    "name": "Phosphor",
+    "category": "DARK",
+    "description": "Lime pulse fading into deep emerald, like a status LED glowing in a dark server room.",
+    "creator": "WalletSkins",
+    "trending": true,
+    "holderName": "ALEX MORI",
+    "style": {
+      "backgroundType": "GRADIENT",
+      "solidColor": "#7FEE64",
+      "gradientColors": [
+        "#7FEE64",
+        "#18B759",
+        "#09AF58"
+      ],
+      "gradientPresetName": "Phosphor",
+      "effect": "GLOW",
+      "showChip": true,
+      "showContactless": true,
+      "logoPosition": "TOP_RIGHT",
+      "cardAlignment": "LEFT",
+      "imagePatternIndex": 0
+    }
+  }
+]

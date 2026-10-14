@@ -41,6 +41,7 @@ fun SkinDetailScreen(
 ) {
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val isFavorite = favoriteIds.contains(skin.id)
+    val isPreparingPass by viewModel.isPreparingPass.collectAsState()
     val scrollState = rememberScrollState()
 
     Scaffold(
@@ -108,12 +109,10 @@ fun SkinDetailScreen(
                     )
 
                     PrimaryButton(
-                        text = "Use this skin",
+                        text = if (isPreparingPass) "Preparing…" else "Add to Wallet",
                         icon = Icons.Default.Wallet,
-                        onClick = {
-                            viewModel.saveCurrentDraft(skin.name)
-                            viewModel.exportToWallet(skin)
-                        },
+                        enabled = !isPreparingPass,
+                        onClick = { viewModel.addSkinToWallet(skin) },
                         modifier = Modifier.weight(1f),
                         testTag = "detail_use_skin_button"
                     )

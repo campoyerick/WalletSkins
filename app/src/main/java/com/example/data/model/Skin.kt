@@ -62,12 +62,11 @@ data class Skin(
     val category: SkinCategory,
     val description: String = "A clean digital pass skin designed for modern digital wallets.",
     val creator: String = "WalletSkins Studio",
-    val primaryColor: Color,
-    val secondaryColor: Color,
-    val gradientColors: List<Color>,
     val style: CardStyle,
-    val isFavorite: Boolean = false,
     val isTrending: Boolean = false,
+    val isOfficial: Boolean = true,
+    /** Set for community skins; the publisher's uid. */
+    val ownerUid: String? = null,
     val defaultHolderName: String = "ALEX MORI",
     val defaultCardNumber: String = "•••• 4281",
     val defaultExpiry: String = "12/29"
@@ -81,5 +80,15 @@ data class UserSkin(
     val cardSubtitle: String = "Digital Pass",
     val lastDigits: String = "4281",
     val style: CardStyle,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    /** Id of the community copy in `skins/` while this creation is published. */
+    val publishedSkinId: String? = null
+)
+
+/** Signed-in Firebase user as the UI needs it. Anonymous users can save privately but not publish. */
+data class Account(
+    val uid: String,
+    val displayName: String?,
+    val email: String?,
+    val isAnonymous: Boolean
 )

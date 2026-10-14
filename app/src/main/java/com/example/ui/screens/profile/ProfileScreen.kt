@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,12 +21,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.Skin
 import com.example.ui.components.EmptyState
+import com.example.ui.components.PrimaryButton
+import com.example.ui.components.SecondaryButton
 import com.example.ui.components.SectionHeader
 import com.example.ui.components.SkinCard
 import com.example.ui.components.UserCreationCard
@@ -42,6 +46,9 @@ fun ProfileScreen(
     val userSkins by viewModel.userSkins.collectAsState()
     val allSkins by viewModel.allSkins.collectAsState()
     val favoriteIds by viewModel.favoriteIds.collectAsState()
+    val account by viewModel.account.collectAsState()
+    val isSigningIn by viewModel.isSigningIn.collectAsState()
+    val context = LocalContext.current
     val favoriteSkins = allSkins.filter { favoriteIds.contains(it.id) }
 
     var infoDialogTitle by remember { mutableStateOf<String?>(null) }
@@ -90,8 +97,9 @@ fun ProfileScreen(
 
                 Spacer(modifier = Modifier.height(14.dp))
 
+                val isGuest = account?.isAnonymous != false
                 Text(
-                    text = "Alex Mori",
+                    text = if (isGuest) "Guest" else account?.displayName ?: "WalletSkins member",
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 22.sp
@@ -102,10 +110,32 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(2.dp))
 
                 Text(
-                    text = "Designer your wallet.",
+                    text = if (isGuest) "Sign in to sync your designs and share them in Explore."
+                    else account?.email ?: "Signed in with Google",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                     color = Sage60
                 )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                if (isGuest) {
+                    PrimaryButton(
+                        text = if (isSigningIn) "Signing in…" else "Sign in with Google",
+                        icon = Icons.Default.AccountCircle,
+                        enabled = !isSigningIn,
+                        onClick = { viewModel.signInWithGoogle(context) },
+                        modifier = Modifier.fillMaxWidth(),
+                        testTag = "profile_sign_in_button"
+                    )
+                } else {
+                    SecondaryButton(
+                        text = "Sign out",
+                        icon = Icons.AutoMirrored.Filled.Logout,
+                        onClick = { viewModel.signOut(context) },
+                        modifier = Modifier.fillMaxWidth(),
+                        testTag = "profile_sign_out_button"
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(20.dp))
 
@@ -158,36 +188,16 @@ fun ProfileScreen(
                             UserCreationCard(
                                 userSkin = skin,
                                 onClick = {
-                                    viewModel.loadSkinIntoEditor(
-                                        Skin(
-                                            id = skin.id,
-                                            name = skin.name,
-                                            category = com.example.data.model.SkinCategory.MINIMAL,
-                                            primaryColor = skin.style.solidColor,
-                                            secondaryColor = Emerald,
-                                            gradientColors = skin.style.gradientColors,
-                                            style = skin.style,
-                                            defaultHolderName = skin.cardholderName
-                                        )
-                                    )
+                                    viewModel.loadCreationIntoEditor(skin)
                                     onNavigateToCreate()
                                 },
                                 onEdit = {
-                                    viewModel.loadSkinIntoEditor(
-                                        Skin(
-                                            id = skin.id,
-                                            name = skin.name,
-                                            category = com.example.data.model.SkinCategory.MINIMAL,
-                                            primaryColor = skin.style.solidColor,
-                                            secondaryColor = Emerald,
-                                            gradientColors = skin.style.gradientColors,
-                                            style = skin.style,
-                                            defaultHolderName = skin.cardholderName
-                                        )
-                                    )
+                                    viewModel.loadCreationIntoEditor(skin)
                                     onNavigateToCreate()
                                 },
-                                onDelete = { viewModel.deleteUserSkin(skin.id) }
+                                onDelete = { viewModel.deleteUserSkin(skin) },
+                                onTogglePublish = { viewModel.togglePublished(skin) },
+                                onAddToWallet = { viewModel.addCreationToWallet(skin) }
                             )
                         }
                     }
@@ -247,10 +257,10 @@ fun ProfileScreen(
                         SettingsRow(
                             icon = Icons.Default.Palette,
                             title = "Appearance",
-                            subtitle = "Deep Space Dark Theme (Default)",
+                            subtitle = "Phosphor Dark Theme (Default)",
                             onClick = {
                                 infoDialogTitle = "Appearance"
-                                infoDialogText = "WalletSkins is exclusively styled in Deep Space Dark Theme with soft violet and electric blue highlights for an optimal card studio atmosphere."
+                                infoDialogText = "WalletSkins uses the Phosphor dark theme: a near-black canvas with pale green type and a single lime accent, so your card designs stay the focus."
                             }
                         )
                         HorizontalDivider(color = CircuitBorder.copy(alpha = 0.5f))
@@ -277,10 +287,10 @@ fun ProfileScreen(
                         SettingsRow(
                             icon = Icons.Default.Security,
                             title = "Privacy",
-                            subtitle = "Local storage & privacy policy",
+                            subtitle = "What we store and why",
                             onClick = {
                                 infoDialogTitle = "Privacy Policy"
-                                infoDialogText = "Your designs and customizations are stored privately on your device. WalletSkins does not transmit personal identity data or cardholder information to any external tracking services."
+                                infoDialogText = "Your designs and favorites are stored in your WalletSkins account (Google Firebase) so they sync across devices. If you sign in with Google we keep your name and email to identify your account. Skins you share appear publicly in Explore with your display name until you remove them. Google Wallet passes are created only when you tap Add to Google Wallet."
                             }
                         )
                         HorizontalDivider(color = CircuitBorder.copy(alpha = 0.5f))

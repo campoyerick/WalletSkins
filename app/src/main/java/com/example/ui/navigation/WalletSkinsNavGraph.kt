@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -55,6 +56,17 @@ fun WalletSkinsApp(
                 duration = SnackbarDuration.Short
             )
             viewModel.clearSnackbar()
+        }
+    }
+
+    // Opens Google Wallet's save flow (Wallet app if installed, otherwise the browser).
+    val walletSaveUrl by viewModel.walletSaveUrl.collectAsState()
+    val uriHandler = LocalUriHandler.current
+    LaunchedEffect(walletSaveUrl) {
+        walletSaveUrl?.let { url ->
+            viewModel.consumeWalletSaveUrl()
+            runCatching { uriHandler.openUri(url) }
+                .onFailure { snackbarHostState.showSnackbar("No app can open Google Wallet on this device.") }
         }
     }
 
@@ -161,8 +173,10 @@ fun WalletSkinsApp(
                 }
                 Screen.SkinDetail -> {
                     BackHandler { currentScreen = previousScreen }
-                    val skin = selectedSkinForDetail ?: viewModel.allSkins.value.first()
-                    SkinDetailScreen(
+                    val skin = selectedSkinForDetail
+                    if (skin == null) {
+                        LaunchedEffect(Unit) { currentScreen = previousScreen }
+                    } else SkinDetailScreen(
                         skin = skin,
                         viewModel = viewModel,
                         onBack = { currentScreen = previousScreen },

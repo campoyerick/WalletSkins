@@ -1,78 +1,31 @@
 package com.example.data.service
 
-import com.example.data.model.CardStyle
-import com.example.data.model.Skin
+import com.google.firebase.functions.FirebaseFunctions
+import kotlinx.coroutines.tasks.await
 
-/**
- * Result data class for Google Wallet Pass operations.
- */
-data class PassExportResult(
-    val success: Boolean,
-    val message: String,
-    val passUri: String? = null
-)
-
-/**
- * Abstraction layer for future integration with the Google Wallet API.
- *
- * NOTE: WalletSkins creates visual digital card and pass skins.
- * This service is prepared to handle Google Wallet Generic Pass or Loyalty Pass
- * objects in future phases via the Google Wallet REST API / Google Pay API for Passes.
- * It strictly avoids promising to alter real bank-issued payment credentials.
- */
-interface WalletPassService {
-    /**
-     * Checks if Google Wallet client is available on this device.
-     */
-    fun isGoogleWalletAvailable(): Boolean
-
-    /**
-     * Generates a preview payload or wallet-ready pass object definition.
-     */
-    suspend fun generateWalletPassDraft(
-        skin: Skin,
-        cardholderName: String,
-        passSubtitle: String
-    ): PassExportResult
-
-    /**
-     * Prepares pass token and initiates Google Wallet save intent.
-     * Ready to be hooked into Google Pay / Google Wallet SDK.
-     */
-    suspend fun requestAddToWallet(
-        passId: String,
-        title: String,
-        style: CardStyle
-    ): PassExportResult
+/** What a pass is built from; mirrors the `kind` accepted by the `createWalletPass` function. */
+enum class PassSource(val wireName: String) {
+    SKIN("skin"),
+    CREATION("creation")
 }
 
 /**
- * Standard implementation providing local mock responses and architecture readiness.
+ * Google Wallet Generic passes that carry a WalletSkins design. These are standalone digital passes;
+ * they never alter bank-issued payment cards.
  */
-class MockWalletPassServiceImpl : WalletPassService {
-    override fun isGoogleWalletAvailable(): Boolean = true
+interface WalletPassService {
+    /** Returns the "Add to Google Wallet" URL for the given design. */
+    suspend fun createSaveUrl(source: PassSource, id: String): String
+}
 
-    override suspend fun generateWalletPassDraft(
-        skin: Skin,
-        cardholderName: String,
-        passSubtitle: String
-    ): PassExportResult {
-        return PassExportResult(
-            success = true,
-            message = "Wallet-ready pass layout generated for \"${skin.name}\"",
-            passUri = "https://walletskins.app/passes/preview/${skin.id}"
-        )
-    }
-
-    override suspend fun requestAddToWallet(
-        passId: String,
-        title: String,
-        style: CardStyle
-    ): PassExportResult {
-        return PassExportResult(
-            success = true,
-            message = "Pass preview ready. Google Wallet integration will be enabled in upcoming release.",
-            passUri = "googlewallet://save/pass/$passId"
-        )
+class FirebaseWalletPassService(
+    private val functions: FirebaseFunctions = FirebaseFunctions.getInstance("us-central1")
+) : WalletPassService {
+    override suspend fun createSaveUrl(source: PassSource, id: String): String {
+        val result = functions.getHttpsCallable("createWalletPass")
+            .call(mapOf("kind" to source.wireName, "id" to id))
+            .await()
+        return (result.getData() as? Map<*, *>)?.get("saveUrl") as? String
+            ?: error("createWalletPass returned no saveUrl")
     }
 }
