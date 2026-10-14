@@ -1,0 +1,6 @@
+{
+  "name": "WalletSkins",
+  "description": "Custom visual designs and card skins studio for your digital wallet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
