@@ -57,11 +57,11 @@ fun WalletBottomBar(
         modifier = modifier
             .fillMaxWidth()
             .navigationBarsPadding(),
-        color = SurfaceColor.copy(alpha = 0.95f),
+        color = CarbonVeil.copy(alpha = 0.95f),
         border = BorderStroke(
             width = 1.dp,
             brush = Brush.verticalGradient(
-                colors = listOf(BorderColor.copy(alpha = 0.7f), SurfaceColor)
+                colors = listOf(PhosphorBlueBlack, PhosphorBlueBlack)
             )
         )
     ) {
@@ -84,14 +84,10 @@ fun WalletBottomBar(
                             .offset(y = (-4).dp)
                             .size(52.dp)
                             .clip(CircleShape)
-                            .background(
-                                Brush.linearGradient(
-                                    colors = listOf(PrimaryPurple, ElectricBlue)
-                                )
-                            )
+                            .background(LimePulse)
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
-                                indication = ripple(color = PureWhite),
+                                indication = ripple(color = GroundIron),
                                 onClick = { onNavigate(destination) }
                             ),
                         contentAlignment = Alignment.Center
@@ -99,13 +95,13 @@ fun WalletBottomBar(
                         Icon(
                             imageVector = Icons.Default.Add,
                             contentDescription = "Create Skin",
-                            tint = PureWhite,
+                            tint = GroundIron,
                             modifier = Modifier.size(28.dp)
                         )
                     }
                 } else {
                     val iconTint by animateColorAsState(
-                        targetValue = if (isSelected) PrimaryPurpleBright else MutedTextColor,
+                        targetValue = if (isSelected) PhosphorWhite else Sage40,
                         label = "navIconTint"
                     )
 
@@ -115,7 +111,7 @@ fun WalletBottomBar(
                             .clip(RoundedCornerShape(MediumRadius))
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
-                                indication = ripple(color = PrimaryPurpleBright.copy(alpha = 0.2f)),
+                                indication = ripple(color = PhosphorWhite.copy(alpha = 0.2f)),
                                 onClick = { onNavigate(destination) }
                             )
                             .padding(horizontal = 14.dp, vertical = 6.dp),

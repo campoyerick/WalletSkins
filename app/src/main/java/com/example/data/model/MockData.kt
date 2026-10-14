@@ -3,8 +3,22 @@ package com.example.data.model
 import androidx.compose.ui.graphics.Color
 import com.example.ui.theme.*
 
+// Skin paints: colors users print on their cards. Deliberately separate from the UI palette.
+private val PrimaryPurple = Color(0xFF8B5CF6)
+private val PrimaryPurpleBright = Color(0xFFA78BFA)
+private val ElectricBlue = Color(0xFF4F8CFF)
+private val CyanAccent = Color(0xFF35D5FF)
+private val PinkAccent = Color(0xFFF472B6)
+private val PeachAccent = Color(0xFFFFB07C)
+private val MintAccent = Color(0xFF6EE7B7)
+private val SuccessColor = Color(0xFF4ADE80)
+private val SurfaceStrongColor = Color(0xFF202430)
+private val BorderColor = Color(0xFF2B3040)
+private val BackgroundColor = Color(0xFF08090D)
+
 object MockData {
     val gradientPresets = listOf(
+        "Phosphor" to listOf(LimePulse, Emerald, EmeraldDeep),
         "Aurora" to listOf(PrimaryPurple, ElectricBlue),
         "Sunset" to listOf(PinkAccent, PeachAccent),
         "Ocean" to listOf(CyanAccent, ElectricBlue),
@@ -16,6 +30,7 @@ object MockData {
     )
 
     val colorPalettePresets = listOf(
+        LimePulse,
         PrimaryPurple,
         PrimaryPurpleBright,
         ElectricBlue,

@@ -4,17 +4,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
-val SmallRadius = 10.dp
-val MediumRadius = 14.dp
-val LargeRadius = 18.dp
-val CardRadius = 22.dp
-val HeroCardRadius = 26.dp
+// Only two radii define the geometry: 8 (cards, inputs) and 12 (buttons). Pills for CTAs/tags only.
+val SmallRadius = 8.dp
+val MediumRadius = 12.dp
+val LargeRadius = 12.dp
+val CardRadius = 8.dp
+val HeroCardRadius = 12.dp
 val PillRadius = 999.dp
 
 val AppShapes = Shapes(
     extraSmall = RoundedCornerShape(SmallRadius),
     small = RoundedCornerShape(SmallRadius),
-    medium = RoundedCornerShape(MediumRadius),
-    large = RoundedCornerShape(LargeRadius),
-    extraLarge = RoundedCornerShape(HeroCardRadius)
+    medium = RoundedCornerShape(CardRadius),
+    large = RoundedCornerShape(MediumRadius),
+    extraLarge = RoundedCornerShape(MediumRadius)
 )

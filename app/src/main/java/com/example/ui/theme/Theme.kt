@@ -5,26 +5,29 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
 private val WalletSkinsDarkColorScheme = darkColorScheme(
-    primary = PrimaryPurple,
-    onPrimary = PureWhite,
-    primaryContainer = PrimaryPurpleBright,
-    onPrimaryContainer = PureWhite,
-    secondary = ElectricBlue,
-    onSecondary = PureWhite,
-    secondaryContainer = SurfaceStrongColor,
-    onSecondaryContainer = PrimaryTextColor,
-    tertiary = CyanAccent,
-    onTertiary = BackgroundColor,
-    background = BackgroundColor,
-    onBackground = PrimaryTextColor,
-    surface = SurfaceColor,
-    onSurface = PrimaryTextColor,
-    surfaceVariant = SurfaceElevatedColor,
-    onSurfaceVariant = SecondaryTextColor,
-    outline = BorderColor,
-    outlineVariant = SurfaceStrongColor,
+    primary = LimePulse,
+    onPrimary = GroundIron,
+    primaryContainer = CarbonVeil,
+    onPrimaryContainer = PhosphorWhite,
+    secondary = Moss70,
+    onSecondary = GroundIron,
+    secondaryContainer = CarbonVeil,
+    onSecondaryContainer = PhosphorWhite,
+    tertiary = Moss80,
+    onTertiary = GroundIron,
+    background = VoidBlack,
+    onBackground = PhosphorWhite,
+    surface = GroundIron,
+    onSurface = PhosphorWhite,
+    surfaceVariant = CarbonVeil,
+    onSurfaceVariant = Sage60,
+    surfaceContainer = GroundIron,
+    surfaceContainerHigh = CarbonVeil,
+    surfaceContainerHighest = CarbonVeil,
+    outline = CircuitBorder,
+    outlineVariant = PhosphorBlueBlack,
     error = ErrorColor,
-    onError = BackgroundColor
+    onError = VoidBlack
 )
 
 @Composable

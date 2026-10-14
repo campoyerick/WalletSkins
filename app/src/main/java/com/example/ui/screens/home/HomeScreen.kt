@@ -48,7 +48,7 @@ fun HomeScreen(
         modifier = modifier
             .testTag("home_screen")
             .fillMaxSize()
-            .background(BackgroundColor),
+            .background(VoidBlack),
         contentPadding = PaddingValues(bottom = 96.dp)
     ) {
         // Top App Bar / Branding
@@ -66,7 +66,7 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        GeometricCardBadge(color = PrimaryPurpleBright)
+                        GeometricCardBadge(color = LimePulse)
                         Text(
                             text = "WalletSkins",
                             style = MaterialTheme.typography.titleLarge.copy(
@@ -74,7 +74,7 @@ fun HomeScreen(
                                 fontSize = 22.sp,
                                 letterSpacing = (-0.3).sp
                             ),
-                            color = PureWhite
+                            color = PhosphorWhite
                         )
                     }
                     Spacer(modifier = Modifier.height(3.dp))
@@ -84,7 +84,7 @@ fun HomeScreen(
                             fontSize = 13.sp,
                             letterSpacing = 0.2.sp
                         ),
-                        color = SecondaryTextColor
+                        color = Sage60
                     )
                 }
 
@@ -94,15 +94,15 @@ fun HomeScreen(
                         .testTag("profile_avatar_button")
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(SurfaceElevatedColor)
-                        .border(1.dp, BorderColor, CircleShape)
+                        .background(GroundIron)
+                        .border(1.dp, CircuitBorder, CircleShape)
                         .clickable { onNavigateToProfile() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Person,
                         contentDescription = "Open Profile",
-                        tint = PrimaryPurpleBright,
+                        tint = Moss70,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -137,7 +137,7 @@ fun HomeScreen(
                         fontSize = 24.sp,
                         letterSpacing = (-0.3).sp
                     ),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -148,7 +148,7 @@ fun HomeScreen(
                         fontSize = 14.sp,
                         lineHeight = 20.sp
                     ),
-                    color = SecondaryTextColor
+                    color = Sage60
                 )
 
                 Spacer(modifier = Modifier.height(18.dp))
@@ -238,7 +238,7 @@ fun HomeScreen(
                                                 name = userSkin.name,
                                                 category = com.example.data.model.SkinCategory.MINIMAL,
                                                 primaryColor = userSkin.style.solidColor,
-                                                secondaryColor = ElectricBlue,
+                                                secondaryColor = Emerald,
                                                 gradientColors = userSkin.style.gradientColors,
                                                 style = userSkin.style,
                                                 defaultHolderName = userSkin.cardholderName
@@ -254,7 +254,7 @@ fun HomeScreen(
                                             name = userSkin.name,
                                             category = com.example.data.model.SkinCategory.MINIMAL,
                                             primaryColor = userSkin.style.solidColor,
-                                            secondaryColor = ElectricBlue,
+                                            secondaryColor = Emerald,
                                             gradientColors = userSkin.style.gradientColors,
                                             style = userSkin.style,
                                             defaultHolderName = userSkin.cardholderName

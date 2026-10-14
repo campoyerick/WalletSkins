@@ -92,22 +92,22 @@ fun WalletCardPreview(
                 colors = listOf(style.solidColor, style.solidColor)
             )
             BackgroundType.GRADIENT -> Brush.linearGradient(
-                colors = if (style.gradientColors.size > 1) style.gradientColors else listOf(style.solidColor, ElectricBlue),
+                colors = if (style.gradientColors.size > 1) style.gradientColors else listOf(style.solidColor, Emerald),
                 start = Offset.Zero,
                 end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
             )
             BackgroundType.IMAGE -> Brush.radialGradient(
                 colors = listOf(
-                    style.gradientColors.firstOrNull() ?: PrimaryPurpleBright,
+                    style.gradientColors.firstOrNull() ?: LimePulse,
                     Color(0xFF0F172A),
-                    BackgroundColor
+                    VoidBlack
                 )
             )
         }
     }
 
     // Outer Glow wrapper if Glow effect enabled
-    val glowColor = style.gradientColors.firstOrNull() ?: PrimaryPurple
+    val glowColor = style.gradientColors.firstOrNull() ?: LimePulse
     val glowModifier = if (style.effect == SkinEffect.GLOW) {
         Modifier.drawBehind {
             drawRoundRect(
@@ -213,7 +213,7 @@ fun WalletCardPreview(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    GeometricCardBadge(color = style.gradientColors.firstOrNull() ?: PrimaryPurple)
+                    GeometricCardBadge(color = style.gradientColors.firstOrNull() ?: LimePulse)
                     Column {
                         Text(
                             text = title.uppercase(),
@@ -504,7 +504,7 @@ fun ContactlessIcon(modifier: Modifier = Modifier) {
 @Composable
 fun GeometricCardBadge(
     modifier: Modifier = Modifier,
-    color: Color = PrimaryPurple
+    color: Color = LimePulse
 ) {
     Box(
         modifier = modifier

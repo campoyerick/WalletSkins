@@ -49,11 +49,11 @@ fun SkinCard(
             .clickable { onCardClick() },
         shape = RoundedCornerShape(CardRadius),
         colors = CardDefaults.cardColors(
-            containerColor = SurfaceElevatedColor
+            containerColor = GroundIron
         ),
         border = CardDefaults.outlinedCardBorder().copy(
             brush = Brush.verticalGradient(
-                colors = listOf(BorderColor, SurfaceStrongColor)
+                colors = listOf(CircuitBorder, CarbonVeil)
             )
         )
     ) {
@@ -91,7 +91,7 @@ fun SkinCard(
                     Icon(
                         imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                        tint = if (isFavorite) PinkAccent else PureWhite,
+                        tint = if (isFavorite) LimePulse else PhosphorWhite,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -112,7 +112,7 @@ fun SkinCard(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp
                         ),
-                        color = PrimaryTextColor,
+                        color = PhosphorWhite,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -122,7 +122,7 @@ fun SkinCard(
                         style = MaterialTheme.typography.bodySmall.copy(
                             fontSize = 12.sp
                         ),
-                        color = MutedTextColor,
+                        color = Sage40,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -131,8 +131,8 @@ fun SkinCard(
                 // Category pill tag
                 Surface(
                     shape = RoundedCornerShape(PillRadius),
-                    color = SurfaceStrongColor,
-                    border = BorderStroke(1.dp, BorderColor)
+                    color = CarbonVeil,
+                    border = BorderStroke(1.dp, CircuitBorder)
                 ) {
                     Text(
                         text = skin.category.displayName,
@@ -140,7 +140,7 @@ fun SkinCard(
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Medium
                         ),
-                        color = PrimaryPurpleBright,
+                        color = Moss70,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                     )
                 }
@@ -163,9 +163,9 @@ fun UserCreationCard(
             .clip(RoundedCornerShape(CardRadius))
             .clickable { onClick() },
         shape = RoundedCornerShape(CardRadius),
-        colors = CardDefaults.cardColors(containerColor = SurfaceElevatedColor),
+        colors = CardDefaults.cardColors(containerColor = GroundIron),
         border = CardDefaults.outlinedCardBorder().copy(
-            brush = Brush.verticalGradient(listOf(BorderColor, SurfaceColor))
+            brush = Brush.verticalGradient(listOf(CircuitBorder, GroundIron))
         )
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -194,12 +194,12 @@ fun UserCreationCard(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 15.sp
                         ),
-                        color = PrimaryTextColor
+                        color = PhosphorWhite
                     )
                     Text(
                         text = userSkin.cardSubtitle,
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                        color = SecondaryTextColor
+                        color = Sage60
                     )
                 }
 
@@ -211,7 +211,7 @@ fun UserCreationCard(
                         Icon(
                             imageVector = Icons.Default.Edit,
                             contentDescription = "Edit Skin",
-                            tint = SecondaryTextColor,
+                            tint = Sage60,
                             modifier = Modifier.size(18.dp)
                         )
                     }

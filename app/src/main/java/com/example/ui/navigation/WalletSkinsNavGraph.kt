@@ -21,10 +21,11 @@ import com.example.ui.screens.explore.ExploreScreen
 import com.example.ui.screens.home.HomeScreen
 import com.example.ui.screens.profile.ProfileScreen
 import com.example.ui.screens.splash.SplashScreen
-import com.example.ui.theme.BackgroundColor
-import com.example.ui.theme.BorderColor
-import com.example.ui.theme.PrimaryPurpleBright
-import com.example.ui.theme.SurfaceStrongColor
+import com.example.ui.theme.VoidBlack
+import com.example.ui.theme.CircuitBorder
+import com.example.ui.theme.Moss80
+import com.example.ui.theme.PhosphorWhite
+import com.example.ui.theme.CarbonVeil
 import com.example.ui.viewmodel.WalletSkinsViewModel
 
 sealed class Screen(val route: String) {
@@ -63,7 +64,7 @@ fun WalletSkinsApp(
         modifier = Modifier
             .testTag("wallet_skins_app_scaffold")
             .fillMaxSize(),
-        containerColor = BackgroundColor,
+        containerColor = VoidBlack,
         snackbarHost = {
             SnackbarHost(
                 hostState = snackbarHostState,
@@ -73,9 +74,9 @@ fun WalletSkinsApp(
             ) { data ->
                 Snackbar(
                     snackbarData = data,
-                    containerColor = SurfaceStrongColor,
-                    contentColor = Color.White,
-                    actionColor = PrimaryPurpleBright
+                    containerColor = CarbonVeil,
+                    contentColor = PhosphorWhite,
+                    actionColor = Moss80
                 )
             }
         },

@@ -45,9 +45,9 @@ enum class CardAlignment {
 
 data class CardStyle(
     val backgroundType: BackgroundType = BackgroundType.GRADIENT,
-    val solidColor: Color = PrimaryPurple,
-    val gradientColors: List<Color> = listOf(PrimaryPurple, ElectricBlue),
-    val gradientPresetName: String = "Aurora",
+    val solidColor: Color = LimePulse,
+    val gradientColors: List<Color> = listOf(LimePulse, Emerald),
+    val gradientPresetName: String = "Phosphor",
     val effect: SkinEffect = SkinEffect.GLOW,
     val showChip: Boolean = true,
     val showContactless: Boolean = true,

@@ -44,8 +44,8 @@ fun EmptyState(
             .fillMaxWidth()
             .clip(RoundedCornerShape(CardRadius)),
         shape = RoundedCornerShape(CardRadius),
-        color = SurfaceElevatedColor,
-        border = BorderStroke(1.dp, Brush.verticalGradient(listOf(BorderColor, SurfaceColor)))
+        color = GroundIron,
+        border = BorderStroke(1.dp, Brush.verticalGradient(listOf(CircuitBorder, GroundIron)))
     ) {
         Column(
             modifier = Modifier
@@ -61,16 +61,16 @@ fun EmptyState(
                     .clip(CircleShape)
                     .background(
                         Brush.linearGradient(
-                            listOf(PrimaryPurple.copy(alpha = 0.25f), ElectricBlue.copy(alpha = 0.15f))
+                            listOf(CarbonVeil, GroundIron)
                         )
                     )
-                    .border(1.dp, PrimaryPurpleBright.copy(alpha = 0.4f), CircleShape),
+                    .border(1.dp, CircuitBorder, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = PrimaryPurpleBright,
+                    tint = Moss70,
                     modifier = Modifier.size(30.dp)
                 )
             }
@@ -83,7 +83,7 @@ fun EmptyState(
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp
                 ),
-                color = PrimaryTextColor,
+                color = PhosphorWhite,
                 textAlign = TextAlign.Center
             )
 
@@ -92,7 +92,7 @@ fun EmptyState(
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
-                color = SecondaryTextColor,
+                color = Sage60,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 16.dp)
             )

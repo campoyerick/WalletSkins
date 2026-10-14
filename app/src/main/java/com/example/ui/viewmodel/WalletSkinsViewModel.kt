@@ -8,8 +8,8 @@ import com.example.data.repository.SkinRepository
 import com.example.data.service.MockWalletPassServiceImpl
 import com.example.data.service.WalletPassService
 import com.example.ui.components.EditorTab
-import com.example.ui.theme.ElectricBlue
-import com.example.ui.theme.PrimaryPurple
+import com.example.ui.theme.Emerald
+import com.example.ui.theme.LimePulse
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -58,8 +58,8 @@ class WalletSkinsViewModel(
     private val _draftStyle = MutableStateFlow(
         CardStyle(
             backgroundType = BackgroundType.GRADIENT,
-            gradientColors = listOf(PrimaryPurple, ElectricBlue),
-            gradientPresetName = "Aurora",
+            gradientColors = listOf(LimePulse, Emerald),
+            gradientPresetName = "Phosphor",
             effect = SkinEffect.GLOW
         )
     )
@@ -99,8 +99,8 @@ class WalletSkinsViewModel(
         _draftCardholder.value = "ALEX MORI"
         _draftStyle.value = CardStyle(
             backgroundType = BackgroundType.GRADIENT,
-            gradientColors = listOf(PrimaryPurple, ElectricBlue),
-            gradientPresetName = "Aurora",
+            gradientColors = listOf(LimePulse, Emerald),
+            gradientPresetName = "Phosphor",
             effect = SkinEffect.GLOW
         )
         _selectedEditorTab.value = EditorTab.BACKGROUND

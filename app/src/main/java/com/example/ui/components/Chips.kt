@@ -17,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -35,20 +34,18 @@ fun CategoryChip(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val textColor by animateColorAsState(
-        targetValue = if (isSelected) PureWhite else SecondaryTextColor,
+        targetValue = if (isSelected) PhosphorWhite else Sage60,
         label = "chipTextColor"
     )
 
     val backgroundModifier = if (isSelected) {
-        Modifier.background(
-            brush = Brush.horizontalGradient(
-                colors = listOf(PrimaryPurple, ElectricBlue)
-            )
-        )
+        Modifier
+            .background(CarbonVeil)
+            .border(1.dp, PhosphorWhite, RoundedCornerShape(PillRadius))
     } else {
         Modifier
-            .background(SurfaceElevatedColor)
-            .border(1.dp, BorderColor, RoundedCornerShape(PillRadius))
+            .background(GroundIron)
+            .border(1.dp, CircuitBorder, RoundedCornerShape(PillRadius))
     }
 
     Box(
@@ -59,7 +56,7 @@ fun CategoryChip(
             .then(backgroundModifier)
             .clickable(
                 interactionSource = interactionSource,
-                indication = ripple(color = PureWhite),
+                indication = ripple(color = PhosphorWhite),
                 onClick = onClick
             )
             .padding(horizontal = 18.dp, vertical = 10.dp),

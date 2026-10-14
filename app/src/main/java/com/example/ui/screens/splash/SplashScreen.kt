@@ -51,7 +51,7 @@ fun SplashScreen(
         modifier = modifier
             .testTag("splash_screen")
             .fillMaxSize()
-            .background(BackgroundColor)
+            .background(VoidBlack)
             .clickable { onTimeout() },
         contentAlignment = Alignment.Center
     ) {
@@ -69,7 +69,7 @@ fun SplashScreen(
                     .clip(RoundedCornerShape(CardRadius))
                     .background(
                         Brush.linearGradient(
-                            colors = listOf(PrimaryPurple, ElectricBlue, CyanAccent)
+                            colors = listOf(LimePulse, Emerald, EmeraldDeep)
                         )
                     )
                     .padding(2.dp),
@@ -79,13 +79,13 @@ fun SplashScreen(
                     modifier = Modifier
                         .fillMaxSize()
                         .clip(RoundedCornerShape(CardRadius - 2.dp))
-                        .background(SurfaceColor),
+                        .background(GroundIron),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.AutoAwesome,
                         contentDescription = "WalletSkins Logo",
-                        tint = PrimaryPurpleBright,
+                        tint = LimePulse,
                         modifier = Modifier.size(46.dp)
                     )
                 }
@@ -100,7 +100,7 @@ fun SplashScreen(
                     fontSize = 32.sp,
                     letterSpacing = (-0.5).sp
                 ),
-                color = PureWhite
+                color = PhosphorWhite
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -111,7 +111,7 @@ fun SplashScreen(
                     fontSize = 14.sp,
                     letterSpacing = 0.5.sp
                 ),
-                color = SecondaryTextColor
+                color = Sage60
             )
         }
     }

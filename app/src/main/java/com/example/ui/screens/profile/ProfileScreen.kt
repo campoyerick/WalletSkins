@@ -51,7 +51,7 @@ fun ProfileScreen(
         modifier = modifier
             .testTag("profile_screen")
             .fillMaxSize()
-            .background(BackgroundColor),
+            .background(VoidBlack),
         contentPadding = PaddingValues(bottom = 96.dp)
     ) {
         // Header / Avatar Section
@@ -63,16 +63,12 @@ fun ProfileScreen(
                     .padding(horizontal = 20.dp, vertical = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Large Avatar with gradient border
+                // Large Avatar with hairline ring
                 Box(
                     modifier = Modifier
                         .size(88.dp)
                         .clip(CircleShape)
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(PrimaryPurpleBright, ElectricBlue, CyanAccent)
-                            )
-                        )
+                        .background(CircuitBorder)
                         .padding(3.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -80,13 +76,13 @@ fun ProfileScreen(
                         modifier = Modifier
                             .fillMaxSize()
                             .clip(CircleShape)
-                            .background(SurfaceColor),
+                            .background(GroundIron),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Person,
                             contentDescription = "User Avatar",
-                            tint = PrimaryPurpleBright,
+                            tint = Moss70,
                             modifier = Modifier.size(44.dp)
                         )
                     }
@@ -100,7 +96,7 @@ fun ProfileScreen(
                         fontWeight = FontWeight.Bold,
                         fontSize = 22.sp
                     ),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
 
                 Spacer(modifier = Modifier.height(2.dp))
@@ -108,7 +104,7 @@ fun ProfileScreen(
                 Text(
                     text = "Designer your wallet.",
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
-                    color = SecondaryTextColor
+                    color = Sage60
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -128,7 +124,7 @@ fun ProfileScreen(
                         title = "Favorites",
                         count = favoriteIds.size.toString(),
                         icon = Icons.Default.Favorite,
-                        iconTint = PinkAccent,
+                        iconTint = Moss70,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -168,7 +164,7 @@ fun ProfileScreen(
                                             name = skin.name,
                                             category = com.example.data.model.SkinCategory.MINIMAL,
                                             primaryColor = skin.style.solidColor,
-                                            secondaryColor = ElectricBlue,
+                                            secondaryColor = Emerald,
                                             gradientColors = skin.style.gradientColors,
                                             style = skin.style,
                                             defaultHolderName = skin.cardholderName
@@ -183,7 +179,7 @@ fun ProfileScreen(
                                             name = skin.name,
                                             category = com.example.data.model.SkinCategory.MINIMAL,
                                             primaryColor = skin.style.solidColor,
-                                            secondaryColor = ElectricBlue,
+                                            secondaryColor = Emerald,
                                             gradientColors = skin.style.gradientColors,
                                             style = skin.style,
                                             defaultHolderName = skin.cardholderName
@@ -241,9 +237,9 @@ fun ProfileScreen(
 
                 Card(
                     shape = RoundedCornerShape(LargeRadius),
-                    colors = CardDefaults.cardColors(containerColor = SurfaceElevatedColor),
+                    colors = CardDefaults.cardColors(containerColor = GroundIron),
                     border = CardDefaults.outlinedCardBorder().copy(
-                        brush = Brush.verticalGradient(listOf(BorderColor, SurfaceColor))
+                        brush = Brush.verticalGradient(listOf(CircuitBorder, GroundIron))
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -257,7 +253,7 @@ fun ProfileScreen(
                                 infoDialogText = "WalletSkins is exclusively styled in Deep Space Dark Theme with soft violet and electric blue highlights for an optimal card studio atmosphere."
                             }
                         )
-                        HorizontalDivider(color = BorderColor.copy(alpha = 0.5f))
+                        HorizontalDivider(color = CircuitBorder.copy(alpha = 0.5f))
                         SettingsRow(
                             icon = Icons.Default.Notifications,
                             title = "Notifications",
@@ -267,7 +263,7 @@ fun ProfileScreen(
                                 infoDialogText = "Stay informed whenever new seasonal presets, metallic textures, and limited skin drops arrive in the studio."
                             }
                         )
-                        HorizontalDivider(color = BorderColor.copy(alpha = 0.5f))
+                        HorizontalDivider(color = CircuitBorder.copy(alpha = 0.5f))
                         SettingsRow(
                             icon = Icons.Default.Info,
                             title = "About WalletSkins",
@@ -277,7 +273,7 @@ fun ProfileScreen(
                                 infoDialogText = "WalletSkins v1.0\n\nConcept: \"Make your wallet yours.\"\n\nWalletSkins is a visual personalization studio for crafting digital pass and card skins. Note: It does not alter real bank-issued debit/credit card security chips or financial accounts."
                             }
                         )
-                        HorizontalDivider(color = BorderColor.copy(alpha = 0.5f))
+                        HorizontalDivider(color = CircuitBorder.copy(alpha = 0.5f))
                         SettingsRow(
                             icon = Icons.Default.Security,
                             title = "Privacy",
@@ -287,7 +283,7 @@ fun ProfileScreen(
                                 infoDialogText = "Your designs and customizations are stored privately on your device. WalletSkins does not transmit personal identity data or cardholder information to any external tracking services."
                             }
                         )
-                        HorizontalDivider(color = BorderColor.copy(alpha = 0.5f))
+                        HorizontalDivider(color = CircuitBorder.copy(alpha = 0.5f))
                         SettingsRow(
                             icon = Icons.Default.Description,
                             title = "Terms of Service",
@@ -313,7 +309,7 @@ fun ProfileScreen(
                 Text(text = infoDialogTitle!!, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
             },
             text = {
-                Text(text = infoDialogText!!, style = MaterialTheme.typography.bodyMedium.copy(color = SecondaryTextColor))
+                Text(text = infoDialogText!!, style = MaterialTheme.typography.bodyMedium.copy(color = Sage60))
             },
             confirmButton = {
                 TextButton(
@@ -322,11 +318,11 @@ fun ProfileScreen(
                         infoDialogText = null
                     }
                 ) {
-                    Text("OK", color = PrimaryPurpleBright)
+                    Text("OK", color = PhosphorWhite)
                 }
             },
-            containerColor = SurfaceStrongColor,
-            titleContentColor = PrimaryTextColor,
+            containerColor = CarbonVeil,
+            titleContentColor = PhosphorWhite,
             shape = RoundedCornerShape(LargeRadius)
         )
     }
@@ -338,14 +334,14 @@ private fun StatCard(
     count: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    iconTint: Color = PrimaryPurpleBright
+    iconTint: Color = Moss70
 ) {
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(MediumRadius),
-        colors = CardDefaults.cardColors(containerColor = SurfaceElevatedColor),
+        colors = CardDefaults.cardColors(containerColor = GroundIron),
         border = CardDefaults.outlinedCardBorder().copy(
-            brush = Brush.verticalGradient(listOf(BorderColor, SurfaceStrongColor))
+            brush = Brush.verticalGradient(listOf(CircuitBorder, CarbonVeil))
         )
     ) {
         Row(
@@ -366,12 +362,12 @@ private fun StatCard(
                 Text(
                     text = count,
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, fontSize = 20.sp),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
                 Text(
                     text = title,
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    color = SecondaryTextColor
+                    color = Sage60
                 )
             }
         }
@@ -400,7 +396,7 @@ private fun SettingsRow(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = PrimaryPurpleBright,
+                tint = Moss70,
                 modifier = Modifier.size(22.dp)
             )
             Column {
@@ -410,12 +406,12 @@ private fun SettingsRow(
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp
                     ),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    color = SecondaryTextColor
+                    color = Sage60
                 )
             }
         }
@@ -423,7 +419,7 @@ private fun SettingsRow(
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
             contentDescription = null,
-            tint = MutedTextColor,
+            tint = Sage40,
             modifier = Modifier.size(16.dp)
         )
     }

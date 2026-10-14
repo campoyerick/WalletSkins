@@ -47,7 +47,7 @@ fun SkinDetailScreen(
         modifier = modifier
             .testTag("skin_detail_screen")
             .fillMaxSize(),
-        containerColor = BackgroundColor,
+        containerColor = VoidBlack,
         topBar = {
             Row(
                 modifier = Modifier
@@ -70,14 +70,14 @@ fun SkinDetailScreen(
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 17.sp
                     ),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
 
                 ActionIconButton(
                     icon = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                     contentDescription = "Favorite",
                     onClick = { viewModel.toggleFavorite(skin.id) },
-                    tint = if (isFavorite) PinkAccent else PrimaryTextColor,
+                    tint = if (isFavorite) LimePulse else PhosphorWhite,
                     testTag = "detail_favorite_button"
                 )
             }
@@ -87,8 +87,8 @@ fun SkinDetailScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding(),
-                color = SurfaceColor,
-                border = BorderStroke(1.dp, Brush.verticalGradient(listOf(BorderColor, SurfaceColor)))
+                color = GroundIron,
+                border = BorderStroke(1.dp, Brush.verticalGradient(listOf(CircuitBorder, GroundIron)))
             ) {
                 Row(
                     modifier = Modifier
@@ -145,8 +145,8 @@ fun SkinDetailScreen(
             // Wallet endorsement badge
             Surface(
                 shape = RoundedCornerShape(PillRadius),
-                color = SurfaceStrongColor,
-                border = BorderStroke(1.dp, Brush.linearGradient(listOf(BorderColor, PrimaryPurpleBright.copy(alpha = 0.3f))))
+                color = CarbonVeil,
+                border = BorderStroke(1.dp, CircuitBorder)
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
@@ -156,7 +156,7 @@ fun SkinDetailScreen(
                     Icon(
                         imageVector = Icons.Default.AutoAwesome,
                         contentDescription = null,
-                        tint = PrimaryPurpleBright,
+                        tint = Moss70,
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
@@ -165,7 +165,7 @@ fun SkinDetailScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 12.sp
                         ),
-                        color = PureWhite
+                        color = PhosphorWhite
                     )
                 }
             }
@@ -180,7 +180,7 @@ fun SkinDetailScreen(
                     fontSize = 28.sp,
                     letterSpacing = (-0.3).sp
                 ),
-                color = PrimaryTextColor
+                color = PhosphorWhite
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -190,7 +190,7 @@ fun SkinDetailScreen(
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontSize = 14.sp
                 ),
-                color = SecondaryTextColor
+                color = Sage60
             )
 
             Spacer(modifier = Modifier.height(18.dp))
@@ -202,7 +202,7 @@ fun SkinDetailScreen(
                     fontSize = 15.sp,
                     lineHeight = 22.sp
                 ),
-                color = SecondaryTextColor
+                color = Sage60
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -210,9 +210,9 @@ fun SkinDetailScreen(
             // Skin Specifications Card
             Card(
                 shape = RoundedCornerShape(LargeRadius),
-                colors = CardDefaults.cardColors(containerColor = SurfaceElevatedColor),
+                colors = CardDefaults.cardColors(containerColor = GroundIron),
                 border = CardDefaults.outlinedCardBorder().copy(
-                    brush = Brush.verticalGradient(listOf(BorderColor, SurfaceStrongColor))
+                    brush = Brush.verticalGradient(listOf(CircuitBorder, CarbonVeil))
                 ),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -226,7 +226,7 @@ fun SkinDetailScreen(
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp
                         ),
-                        color = PrimaryTextColor
+                        color = PhosphorWhite
                     )
 
                     SpecRow(label = "Category", value = skin.category.displayName)
@@ -247,7 +247,7 @@ fun SkinDetailScreen(
                     fontSize = 11.5.sp,
                     lineHeight = 16.sp
                 ),
-                color = MutedTextColor
+                color = Sage40
             )
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -265,7 +265,7 @@ private fun SpecRow(label: String, value: String) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
-            color = SecondaryTextColor
+            color = Sage60
         )
         Text(
             text = value,
@@ -273,7 +273,7 @@ private fun SpecRow(label: String, value: String) {
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp
             ),
-            color = PrimaryTextColor
+            color = PhosphorWhite
         )
     }
 }

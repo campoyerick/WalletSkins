@@ -51,7 +51,7 @@ fun CreateScreen(
         modifier = modifier
             .testTag("create_screen")
             .fillMaxSize(),
-        containerColor = BackgroundColor,
+        containerColor = VoidBlack,
         topBar = {
             Row(
                 modifier = Modifier
@@ -77,7 +77,7 @@ fun CreateScreen(
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp
                         ),
-                        color = PrimaryTextColor
+                        color = PhosphorWhite
                     )
                 }
 
@@ -142,8 +142,8 @@ fun CreateScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
                 shape = RoundedCornerShape(LargeRadius),
-                color = SurfaceElevatedColor,
-                border = BorderStroke(1.dp, Brush.verticalGradient(listOf(BorderColor, SurfaceColor)))
+                color = GroundIron,
+                border = BorderStroke(1.dp, Brush.verticalGradient(listOf(CircuitBorder, GroundIron)))
             ) {
                 Column(
                     modifier = Modifier
@@ -164,7 +164,7 @@ fun CreateScreen(
                                     viewModel.updateDraftStyle { current ->
                                         current.copy(
                                             solidColor = color,
-                                            gradientColors = listOf(color, ElectricBlue)
+                                            gradientColors = listOf(color, Emerald)
                                         )
                                     }
                                 }
@@ -230,7 +230,7 @@ private fun BackgroundTabContent(
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp
             ),
-            color = PrimaryTextColor
+            color = PhosphorWhite
         )
 
         Row(
@@ -245,11 +245,11 @@ private fun BackgroundTabContent(
                         .clip(RoundedCornerShape(MediumRadius))
                         .clickable { onStyleChange(style.copy(backgroundType = type)) },
                     shape = RoundedCornerShape(MediumRadius),
-                    color = if (isSelected) SurfaceStrongColor else SurfaceColor,
+                    color = if (isSelected) CarbonVeil else GroundIron,
                     border = BorderStroke(
                         width = 1.dp,
                         brush = Brush.linearGradient(
-                            if (isSelected) listOf(PrimaryPurpleBright, ElectricBlue) else listOf(BorderColor, BorderColor)
+                            if (isSelected) listOf(PhosphorWhite, PhosphorWhite) else listOf(CircuitBorder, CircuitBorder)
                         )
                     )
                 ) {
@@ -262,7 +262,7 @@ private fun BackgroundTabContent(
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
                             ),
-                            color = if (isSelected) PureWhite else SecondaryTextColor
+                            color = if (isSelected) PhosphorWhite else Sage60
                         )
                     }
                 }
@@ -277,7 +277,7 @@ private fun BackgroundTabContent(
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp
             ),
-            color = PrimaryTextColor
+            color = PhosphorWhite
         )
 
         GradientPresetPicker(
@@ -288,7 +288,7 @@ private fun BackgroundTabContent(
                         backgroundType = BackgroundType.GRADIENT,
                         gradientPresetName = name,
                         gradientColors = colors,
-                        solidColor = colors.firstOrNull() ?: PrimaryPurple
+                        solidColor = colors.firstOrNull() ?: LimePulse
                     )
                 )
             }
@@ -308,12 +308,12 @@ private fun ColorsTabContent(
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp
             ),
-            color = PrimaryTextColor
+            color = PhosphorWhite
         )
         Text(
             text = "Select a key color to define the hue balance of your digital pass.",
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-            color = SecondaryTextColor
+            color = Sage60
         )
 
         ColorPalettePicker(
@@ -335,12 +335,12 @@ private fun EffectsTabContent(
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp
             ),
-            color = PrimaryTextColor
+            color = PhosphorWhite
         )
         Text(
             text = "Apply physical finishes like frosted glass, metallic sheen, glow, or aerospace grain.",
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-            color = SecondaryTextColor
+            color = Sage60
         )
 
         EffectSelector(
@@ -366,7 +366,7 @@ private fun TextTabContent(
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp
             ),
-            color = PrimaryTextColor
+            color = PhosphorWhite
         )
 
         OutlinedTextField(
@@ -411,7 +411,7 @@ private fun LayoutTabContent(
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp
             ),
-            color = PrimaryTextColor
+            color = PhosphorWhite
         )
 
         Row(
@@ -425,27 +425,27 @@ private fun LayoutTabContent(
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.SemiBold
                     ),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
                 Text(
                     text = "Gold-plated circuit simulation",
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    color = SecondaryTextColor
+                    color = Sage60
                 )
             }
             Switch(
                 checked = style.showChip,
                 onCheckedChange = { onToggleChip() },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = PureWhite,
-                    checkedTrackColor = PrimaryPurple,
-                    uncheckedThumbColor = SecondaryTextColor,
-                    uncheckedTrackColor = SurfaceStrongColor
+                    checkedThumbColor = GroundIron,
+                    checkedTrackColor = LimePulse,
+                    uncheckedThumbColor = Sage60,
+                    uncheckedTrackColor = CarbonVeil
                 )
             )
         }
 
-        HorizontalDivider(color = BorderColor.copy(alpha = 0.5f))
+        HorizontalDivider(color = CircuitBorder.copy(alpha = 0.5f))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -458,22 +458,22 @@ private fun LayoutTabContent(
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.SemiBold
                     ),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
                 Text(
                     text = "NFC radio waves indicator",
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    color = SecondaryTextColor
+                    color = Sage60
                 )
             }
             Switch(
                 checked = style.showContactless,
                 onCheckedChange = { onToggleContactless() },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = PureWhite,
-                    checkedTrackColor = PrimaryPurple,
-                    uncheckedThumbColor = SecondaryTextColor,
-                    uncheckedTrackColor = SurfaceStrongColor
+                    checkedThumbColor = GroundIron,
+                    checkedTrackColor = LimePulse,
+                    uncheckedThumbColor = Sage60,
+                    uncheckedTrackColor = CarbonVeil
                 )
             )
         }
@@ -482,12 +482,12 @@ private fun LayoutTabContent(
 
 @Composable
 private fun customTextFieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = PrimaryTextColor,
-    unfocusedTextColor = PrimaryTextColor,
-    focusedBorderColor = PrimaryPurpleBright,
-    unfocusedBorderColor = BorderColor,
-    focusedContainerColor = SurfaceStrongColor,
-    unfocusedContainerColor = SurfaceStrongColor,
-    focusedLabelColor = PrimaryPurpleBright,
-    unfocusedLabelColor = SecondaryTextColor
+    focusedTextColor = PhosphorWhite,
+    unfocusedTextColor = PhosphorWhite,
+    focusedBorderColor = PhosphorWhite,
+    unfocusedBorderColor = CircuitBorder,
+    focusedContainerColor = CarbonVeil,
+    unfocusedContainerColor = CarbonVeil,
+    focusedLabelColor = Moss70,
+    unfocusedLabelColor = Sage60
 )

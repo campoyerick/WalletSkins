@@ -19,9 +19,9 @@ import com.example.data.model.Skin
 import com.example.data.model.SkinCategory
 import com.example.ui.components.CategoryChip
 import com.example.ui.components.SkinCard
-import com.example.ui.theme.BackgroundColor
-import com.example.ui.theme.PrimaryTextColor
-import com.example.ui.theme.SecondaryTextColor
+import com.example.ui.theme.VoidBlack
+import com.example.ui.theme.PhosphorWhite
+import com.example.ui.theme.Sage60
 import com.example.ui.viewmodel.WalletSkinsViewModel
 
 @Composable
@@ -39,7 +39,7 @@ fun ExploreScreen(
         modifier = modifier
             .testTag("explore_screen")
             .fillMaxSize()
-            .background(BackgroundColor)
+            .background(VoidBlack)
     ) {
         // Header
         Column(
@@ -55,13 +55,13 @@ fun ExploreScreen(
                     fontSize = 28.sp,
                     letterSpacing = (-0.3).sp
                 ),
-                color = PrimaryTextColor
+                color = PhosphorWhite
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = "Find a look worth keeping.",
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
-                color = SecondaryTextColor
+                color = Sage60
             )
         }
 

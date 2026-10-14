@@ -58,9 +58,9 @@ fun EditorToolbar(
     ) {
         EditorTab.values().forEach { tab ->
             val isSelected = tab == selectedTab
-            val backgroundColor = if (isSelected) SurfaceStrongColor else SurfaceElevatedColor
-            val borderColor = if (isSelected) PrimaryPurpleBright else BorderColor
-            val textColor = if (isSelected) PureWhite else SecondaryTextColor
+            val backgroundColor = if (isSelected) CarbonVeil else GroundIron
+            val borderColor = if (isSelected) PhosphorWhite else CircuitBorder
+            val textColor = if (isSelected) PhosphorWhite else Sage60
 
             Surface(
                 modifier = Modifier
@@ -110,7 +110,7 @@ fun ColorPalettePicker(
                     .background(color)
                     .border(
                         width = if (isSelected) 3.dp else 1.dp,
-                        color = if (isSelected) PureWhite else BorderColor,
+                        color = if (isSelected) PhosphorWhite else CircuitBorder,
                         shape = CircleShape
                     )
                     .clickable { onColorSelected(color) },
@@ -120,7 +120,7 @@ fun ColorPalettePicker(
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = "Selected Color",
-                        tint = if (color == PureWhite) BackgroundColor else PureWhite,
+                        tint = if (color == PureWhite) VoidBlack else PureWhite,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -159,7 +159,7 @@ fun GradientPresetPicker(
                         .background(Brush.linearGradient(colors))
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) PureWhite else BorderColor,
+                            color = if (isSelected) PhosphorWhite else CircuitBorder,
                             shape = RoundedCornerShape(MediumRadius)
                         ),
                     contentAlignment = Alignment.Center
@@ -180,7 +180,7 @@ fun GradientPresetPicker(
                         fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                         fontSize = 11.sp
                     ),
-                    color = if (isSelected) PrimaryPurpleBright else SecondaryTextColor
+                    color = if (isSelected) PhosphorWhite else Sage60
                 )
             }
         }
@@ -207,11 +207,11 @@ fun EffectSelector(
                     .clip(RoundedCornerShape(MediumRadius))
                     .clickable { onEffectSelected(effect) },
                 shape = RoundedCornerShape(MediumRadius),
-                color = if (isSelected) SurfaceStrongColor else SurfaceElevatedColor,
+                color = if (isSelected) CarbonVeil else GroundIron,
                 border = BorderStroke(
                     width = 1.dp,
                     brush = Brush.linearGradient(
-                        if (isSelected) listOf(PrimaryPurpleBright, ElectricBlue) else listOf(BorderColor, BorderColor)
+                        if (isSelected) listOf(PhosphorWhite, PhosphorWhite) else listOf(CircuitBorder, CircuitBorder)
                     )
                 )
             ) {
@@ -224,7 +224,7 @@ fun EffectSelector(
                         Icon(
                             imageVector = Icons.Default.AutoAwesome,
                             contentDescription = null,
-                            tint = PrimaryPurpleBright,
+                            tint = Moss70,
                             modifier = Modifier.size(14.dp)
                         )
                     }
@@ -234,7 +234,7 @@ fun EffectSelector(
                             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                             fontSize = 13.sp
                         ),
-                        color = if (isSelected) PureWhite else SecondaryTextColor
+                        color = if (isSelected) PhosphorWhite else Sage60
                     )
                 }
             }
@@ -253,10 +253,10 @@ fun SaveSkinBottomSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = SurfaceElevatedColor,
+        containerColor = GroundIron,
         scrimColor = Color.Black.copy(alpha = 0.7f),
         dragHandle = {
-            BottomSheetDefaults.DragHandle(color = BorderColor)
+            BottomSheetDefaults.DragHandle(color = CircuitBorder)
         }
     ) {
         Column(
@@ -277,13 +277,13 @@ fun SaveSkinBottomSheet(
                         fontWeight = FontWeight.Bold,
                         fontSize = 20.sp
                     ),
-                    color = PrimaryTextColor
+                    color = PhosphorWhite
                 )
                 IconButton(onClick = onDismiss) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Close",
-                        tint = SecondaryTextColor
+                        tint = Sage60
                     )
                 }
             }
@@ -291,7 +291,7 @@ fun SaveSkinBottomSheet(
             Text(
                 text = "Give your custom digital pass skin a recognizable title. It will be saved into Your Creations.",
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
-                color = SecondaryTextColor
+                color = Sage60
             )
 
             OutlinedTextField(
@@ -303,14 +303,14 @@ fun SaveSkinBottomSheet(
                     .fillMaxWidth()
                     .testTag("skin_name_input"),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = PrimaryTextColor,
-                    unfocusedTextColor = PrimaryTextColor,
-                    focusedBorderColor = PrimaryPurpleBright,
-                    unfocusedBorderColor = BorderColor,
-                    focusedContainerColor = SurfaceStrongColor,
-                    unfocusedContainerColor = SurfaceStrongColor,
-                    focusedLabelColor = PrimaryPurpleBright,
-                    unfocusedLabelColor = SecondaryTextColor
+                    focusedTextColor = PhosphorWhite,
+                    unfocusedTextColor = PhosphorWhite,
+                    focusedBorderColor = PhosphorWhite,
+                    unfocusedBorderColor = CircuitBorder,
+                    focusedContainerColor = CarbonVeil,
+                    unfocusedContainerColor = CarbonVeil,
+                    focusedLabelColor = Moss70,
+                    unfocusedLabelColor = Sage60
                 ),
                 shape = RoundedCornerShape(MediumRadius)
             )
